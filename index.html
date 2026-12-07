@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gustavo Redondo — Gestão de Tráfego & Performance</title>
+<meta name="claude:search" content="Site de portfólio pessoal de um gestor de tráfego pago, com resultados de campanhas no Meta Ads e Google Ads para lojas de veículos e restaurantes. Fundo escuro com destaques em vermelho, faixa de logos de clientes, cases com números e botão de contato pelo WhatsApp. Também chamado de portfólio, landing page ou página de apresentação profissional.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505; --bg2:#0d0d0e; --card:#151517; --card2:#1c1c1f;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --text:#f5f5f5; --muted:#a1a1a6; --dim:#6b6b70;
+    --red:#f03a26; --red2:#ff5a3c; --red-soft:rgba(240,58,38,.12);
+    --display:"Inter Tight",Inter,system-ui,sans-serif; --sans:Inter,system-ui,sans-serif;
+    --r:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+  .grad{background:linear-gradient(180deg,#8a8a8f 0%,#d8d8dc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .red{color:var(--red)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+  section{padding:120px 0}
+  .sec-head{max-width:760px;margin-bottom:56px}
+  .sec-head h2{font-size:clamp(2.3rem,5vw,3.8rem);margin-top:16px}
+  .sec-head p{color:var(--muted);margin-top:18px;font-size:1.08rem;max-width:580px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(240,58,38,.7)}
+  .btn-red:hover{background:var(--red2);transform:translateY(-2px)}
+  .btn-link{color:var(--red2);padding:14px 6px}
+  .btn-link:hover{color:#fff}
+  .btn-ghost{border:1px solid var(--line2)}
+  .btn-ghost:hover{border-color:var(--text)}
+
+  /* top bar + nav */
+  .topbar{background:#151517;border-bottom:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--muted);padding:10px 16px}
+  .topbar b{color:var(--red2);font-weight:600;margin-right:6px}
+  .topbar a{color:var(--red2);font-weight:600;margin-left:6px}
+  nav{position:sticky;top:14px;z-index:50;padding:0 16px;margin-top:14px}
+  nav .bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border:1px solid var(--line2);border-radius:999px;background:rgba(14,14,15,.72);backdrop-filter:blur(16px) saturate(150%)}
+  .logo{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .logo i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+  nav ul{display:flex;gap:30px;list-style:none;font-size:.9rem;color:var(--muted)}
+  nav ul a:hover{color:var(--text)}
+  nav .btn{padding:10px 20px;font-size:.86rem}
+
+  /* hero */
+  .hero{padding:110px 0 70px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;left:50%;top:40%;width:1100px;height:700px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(240,58,38,.28),rgba(240,58,38,.06) 40%,transparent 65%);pointer-events:none}
+  .hero .wrap{position:relative}
+  .hero .tag{display:inline-flex;align-items:center;gap:10px;font-size:.95rem;font-weight:500;color:var(--muted)}
+  .hero .tag b{color:var(--text);font-family:var(--display);font-weight:800}
+  .hero .tag span{color:var(--red2)}
+  .hero h1{font-size:clamp(3rem,8.4vw,7rem);margin:26px auto 26px;max-width:1050px}
+  .hero p.lead{font-size:1.2rem;color:var(--muted);max-width:640px;margin:0 auto}
+  .hero .ctas{display:flex;gap:10px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+  .hero .mini{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:.88rem;color:var(--muted)}
+  .hero .mini span{display:flex;align-items:center;gap:22px}
+  .hero .mini span + span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--dim)}
+
+  /* marquee */
+  .brands{padding:40px 0 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+  .brands .label{text-align:center;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:22px}
+  .marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);margin-bottom:14px}
+  .track{display:flex;width:max-content;animation:scroll 50s linear infinite}
+  .marquee.rev .track{animation-direction:reverse;animation-duration:60s}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .brand{height:72px;min-width:190px;padding:0 34px;display:flex;align-items:center;justify-content:center}
+  .brand img{max-height:40px;max-width:140px;object-fit:contain;opacity:.75;transition:opacity .3s}
+  .brand img.tall{max-height:54px}
+  .brand img.sq{max-height:110px;max-width:110px;margin:-20px 0}
+  .brand img.inv{filter:grayscale(1) invert(1) brightness(1.2);mix-blend-mode:screen;max-height:62px}
+  .brand img.av{width:64px;height:64px;max-width:none;max-height:none;border-radius:18px;object-fit:cover;opacity:.92;box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:filter .35s,opacity .35s,transform .35s}
+  .brand:hover img.av{filter:none;opacity:1;transform:scale(1.06)}
+  .brand:has(img.av){min-width:130px;padding:0 22px}
+  .brand:hover img{opacity:1}
+  .brand b{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;text-transform:uppercase;color:#77777c;transition:color .3s;white-space:nowrap}
+  .brand b small{display:block;font-size:.55rem;letter-spacing:.34em;font-weight:600;color:#55555a;text-align:center;margin-top:2px}
+  .brand:hover b{color:var(--text)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;position:relative;overflow:hidden}
+  .stat::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(240,58,38,.18),transparent 70%)}
+  .stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2rem,3.4vw,2.8rem);letter-spacing:-.04em;line-height:1}
+  .stat b em{font-style:normal;color:var(--red)}
+  .stat span{display:block;color:var(--muted);font-size:.9rem;margin-top:12px}
+  .note{color:var(--dim);font-size:.8rem;margin-top:18px}
+
+  /* sobre */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+  .about h2{font-size:clamp(2.3rem,4.6vw,3.6rem);margin-top:16px}
+  .about p{color:var(--muted);font-size:1.06rem;margin-bottom:18px}
+  .about p strong{color:var(--text);font-weight:600}
+  .photo{position:relative;margin-top:36px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);aspect-ratio:4/5;max-width:440px}
+  .photo img{position:absolute;width:333.3%;max-width:none;height:auto;left:-170.8%;top:0;margin-top:0;filter:saturate(.9) contrast(1.05)}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,5,5,.85)),linear-gradient(270deg,rgba(5,5,5,.55),transparent 22%)}
+  .photo figcaption{position:absolute;left:22px;bottom:18px;z-index:1;display:flex;flex-direction:column}
+  .photo figcaption b{font-family:var(--display);font-size:1.15rem}
+  .photo figcaption span{font-size:.82rem;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips span{padding:9px 16px;border:1px solid var(--line2);border-radius:999px;font-size:.86rem;color:var(--text)}
+
+  /* experiência */
+  .jobs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .job{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:38px}
+  .job.now{background:linear-gradient(160deg,rgba(240,58,38,.16),var(--card) 45%);border-color:rgba(240,58,38,.35)}
+  .job .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+  .job .when{font-size:.85rem;color:var(--muted)}
+  .job .pill{padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .job h3{font-size:2.6rem}
+  .job .role{color:var(--red2);font-weight:600;margin:6px 0 16px}
+  .job p{color:var(--muted)}
+  .job ul{margin-top:20px;list-style:none;display:grid;gap:10px}
+  .job li{color:var(--muted);padding-left:28px;position:relative;font-size:.95rem}
+  .job li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--red-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23ff5a3c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+  .job li strong{color:var(--text);font-weight:600}
+
+  /* cases */
+  .tabs{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2);margin-bottom:28px}
+  .tabs button{font:inherit;font-size:.9rem;font-weight:600;color:var(--muted);background:none;border:0;padding:10px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+  .tabs button.on{background:var(--text);color:#0a0a0a}
+  .period{color:var(--dim);font-size:.85rem;margin:-14px 0 24px}
+  .panel{display:none}
+  .panel.on{display:block}
+  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+  .case:hover{transform:translateY(-4px);border-color:rgba(240,58,38,.4)}
+  .case .seg{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;color:var(--muted)}
+  .case .seg::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+  .case h3{font-size:1.7rem;margin:14px 0 18px}
+  .case h3.with-logo{display:flex;align-items:center;gap:14px}
+  .case h3.with-logo img{width:46px;height:46px;border-radius:13px;object-fit:cover;flex:none}
+  .case h3.with-logo img.wide{width:auto;height:26px;border-radius:0;object-fit:contain}
+  .case .big{font-family:var(--display);font-weight:800;font-size:2.9rem;letter-spacing:-.045em;line-height:1}
+  .case .big-l{color:var(--muted);font-size:.85rem;margin:6px 0 22px}
+  .case dl{display:grid;gap:14px;font-size:.92rem;flex:1}
+  .case dt{color:var(--text);font-weight:600;margin-bottom:2px}
+  .case dd{color:var(--muted)}
+  .case .result{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .case .result div{background:var(--card2);border-radius:14px;padding:14px 16px}
+  .case .result b{display:block;font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+  .case .result span{font-size:.76rem;color:var(--muted)}
+  .case .roi{margin-top:10px;padding:12px 16px;border-radius:14px;background:var(--red-soft);color:#ff8b74;font-size:.86rem;font-weight:600}
+
+  /* serviços */
+  .services{border-top:1px solid var(--line)}
+  .svc{display:grid;grid-template-columns:90px 1fr 1.1fr 40px;gap:24px;align-items:center;padding:32px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+  .svc:hover{padding-left:12px}
+  .svc .n{font-family:var(--display);font-weight:700;color:var(--dim);font-size:1rem}
+  .svc h3{font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.03em}
+  .svc p{color:var(--muted);font-size:.95rem}
+  .svc .arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--red2);transition:background .3s,color .3s}
+  .svc:hover .arr{background:var(--red);color:#fff;border-color:var(--red)}
+
+  /* cta */
+  .cta-card{display:grid;grid-template-columns:1fr 1fr;gap:56px;background:var(--card);border:1px solid var(--line2);border-radius:32px;padding:56px;position:relative;overflow:hidden}
+  .cta-card::before{content:"";position:absolute;left:-200px;bottom:-260px;width:600px;height:600px;background:radial-gradient(circle,rgba(240,58,38,.22),transparent 65%);pointer-events:none}
+  .cta-card h2{font-size:clamp(2.2rem,4.4vw,3.4rem);margin:16px 0 18px;position:relative}
+  .cta-card > div{position:relative}
+  .cta-card p{color:var(--muted)}
+  .checks{list-style:none;margin-top:26px;display:grid;gap:12px}
+  .checks li{display:flex;gap:12px;color:var(--text);font-size:.95rem}
+  .checks li::before{content:"✓";color:var(--red2);font-weight:700}
+  .cta-card h4{font-family:var(--display);font-size:1.15rem;font-weight:700;margin-bottom:16px}
+  .opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+  .opts button{font:inherit;font-size:.9rem;color:var(--text);background:none;border:1px solid var(--line2);padding:11px 18px;border-radius:999px;cursor:pointer;transition:all .2s}
+  .opts button:hover{border-color:var(--text)}
+  .opts button.on{background:var(--red);border-color:var(--red)}
+  .cta-card small{display:block;color:var(--dim);font-size:.78rem;margin-top:16px}
+
+  a.ig{color:var(--muted);border-bottom:1px solid var(--line2);transition:color .2s,border-color .2s}
+  a.ig:hover{color:var(--text);border-color:var(--red)}
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem;margin-top:120px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .wa{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#151517;border:1px solid var(--line2);font-size:.88rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .wa:hover{border-color:var(--text)}
+  .wa svg{width:18px;height:18px}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.track{animation:none}}
+
+  @media (max-width:960px){
+    nav ul{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .about,.jobs,.cta-card{grid-template-columns:1fr;gap:28px}
+    .cases{grid-template-columns:1fr}
+    .svc{grid-template-columns:48px 1fr 40px}
+    .svc p{grid-column:2/3}
+    .svc .arr{grid-row:1;grid-column:3}
+    .cta-card{padding:34px 26px}
+    .job{padding:28px}
+    section{padding:90px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><b>Novo</b> R$ 906 mil em carros vendidos em 7 dias para as lojas que eu atendo. <a href="#cases">Ver cases ›</a></div>
+
+<nav>
+  <div class="bar">
+    <a href="#" class="logo"><i></i>Gustavo Redondo</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+    </ul>
+    <a href="#contato" class="btn btn-red">Quero um diagnóstico</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag"><b>Gustavo Redondo</b> · <span>gestor de tráfego</span> · <a href="https://www.instagram.com/eogustavoor/" target="_blank" rel="noopener" class="ig">@eogustavoor</a></div>
+    <h1><span class="grad">Anúncio bom é anúncio</span><br>que <span class="red">vende.</span></h1>
+    <p class="lead">Meta Ads e Google Ads para quem precisa de lead qualificado e venda no caixa. Hoje na KOR, cuidando de lojas de veículos. Antes na V4, com restaurantes, deliverys e uma construtora.</p>
+    <div class="ctas">
+      <a href="#contato" class="btn btn-red">Quero um diagnóstico</a>
+      <a href="#cases" class="btn btn-link">Ver resultados ›</a>
+    </div>
+    <div class="mini"><span>+35 marcas atendidas</span><span>R$ 2 mi+ em vendas geradas</span><span>Automotivo, food service e construção</span></div>
+  </div>
+</header>
+
+<div class="brands">
+  <div class="label">Marcas que já confiaram no meu trabalho</div>
+  <div class="marquee"><div class="track" id="t1"></div></div>
+  <div class="marquee rev"><div class="track" id="t2"></div></div>
+</div>
+
+<section id="numeros">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Números</span>
+      <h2><span class="grad">Uma semana da minha carteira</span> <span class="red">automotiva.</span></h2>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>R$ 906<em>mil</em></b><span>em carros vendidos pelas lojas</span></div>
+      <div class="stat"><b>1.548</b><span>leads no WhatsApp dos vendedores</span></div>
+      <div class="stat"><b>R$ 10<em>,44</em></b><span>custo médio por lead</span></div>
+      <div class="stat"><b>56<em>x</em></b><span>de retorno sobre o investido</span></div>
+    </div>
+    <p class="note">21 lojas de veículos atendidas na KOR, de 01/12 a 07/12/2026. R$ 16,2 mil investidos em mídia.</p>
+  </div>
+</section>
+
+<section id="sobre" style="padding-top:40px">
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="kicker">Sobre mim</span>
+      <h2><span class="grad">Dado na mão, estratégia na cabeça e foco no</span> <span class="red">resultado.</span></h2>
+      <figure class="photo">
+        <img src="img/gustavo.webp" alt="Gustavo Redondo em um evento de marketing">
+        <figcaption><b>Gustavo Redondo</b><span>Gestor de tráfego · KOR</span></figcaption>
+      </figure>
+    </div>
+    <div class="reveal">
+      <p>Comecei na <strong>V4 Company</strong> como gestor de tráfego, atendendo marcas de <strong>food service</strong>: restaurantes, hamburguerias, pizzarias e deliverys que dependem de pedido todo dia.</p>
+      <p>Hoje estou na <strong>KOR</strong>, com foco no <strong>ramo automotivo</strong>. Cuido de lojas de veículos que precisam colocar o lead certo no WhatsApp do vendedor.</p>
+      <p>Meu trabalho vai além de subir anúncio. Eu estruturo funil, criativo, público e mensuração para que cada real investido tenha retorno claro.</p>
+      <div class="chips"><span>Meta Ads</span><span>Google Ads</span><span>Geração de leads</span><span>WhatsApp como canal de venda</span><span>Criativos de performance</span><span>Análise de dados</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Experiência</span>
+      <h2><span class="grad">Onde eu construí minha</span> <span class="red">trajetória.</span></h2>
+    </div>
+    <div class="jobs">
+      <article class="job now reveal">
+        <div class="top"><span class="when">20XX · hoje</span><span class="pill">Atual</span></div>
+        <h3>KOR</h3>
+        <div class="role">Gestor de Tráfego · Automotivo</div>
+        <p>Estratégia e operação de mídia paga para lojas de veículos, com foco em lead qualificado para o time comercial.</p>
+        <ul>
+          <li>Carteira de <strong>21 lojas de veículos</strong>, com campanhas que levam o lead direto ao WhatsApp do vendedor</li>
+          <li>Em uma semana: <strong>R$ 16,2 mil investidos, 1.548 leads e R$ 906 mil</strong> em carros vendidos</li>
+          <li>Públicos e criativos por modelo de veículo e por estoque</li>
+        </ul>
+      </article>
+      <article class="job reveal">
+        <div class="top"><span class="when">20XX · 20XX</span></div>
+        <h3>V4 Company</h3>
+        <div class="role">Gestor de Tráfego · Food Service</div>
+        <p>Gestão de tráfego para marcas de alimentação, onde velocidade de teste e leitura de dados mudam o faturamento do dia.</p>
+        <ul>
+          <li>Carteira de <strong>mais de 15 restaurantes</strong>, hamburguerias, pizzarias e deliverys</li>
+          <li>Só na Macaé Burger: <strong>R$ 1,45 milhão em vendas</strong> e 18.586 pedidos em 6 meses</li>
+          <li>Campanhas de compra com ROAS acima de 20 nas melhores contas</li>
+          <li>Testes de criativo e oferta em ciclos curtos</li>
+          <li>Também atendi a <strong>construtora Romeu Pena</strong>, com campanhas de conversa no WhatsApp</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Cases</span>
+      <h2><span class="grad">Resultado real,</span> <span class="red">com número.</span></h2>
+      <p>Tudo tirado do Gerenciador de Anúncios e do painel das contas que eu gerencio.</p>
+    </div>
+    <div class="tabs reveal" role="tablist">
+      <button class="on" data-p="auto">Automotivo · KOR</button>
+      <button data-p="food">Food Service · V4</button>
+    </div>
+
+    <div class="panel on" id="auto">
+      <p class="period">Semana de 01/12 a 07/12/2026</p>
+      <div class="cases">
+        <article class="case">
+          <span class="seg">Loja de veículos</span>
+          <h3 class="with-logo"><img src="logos/inova-motors.png" alt="">Inova Motors</h3>
+          <div class="big">R$ 327 mil</div>
+          <div class="big-l">em vendas, com 7 carros vendidos</div>
+          <dl>
+            <div><dt>Objetivo</dt><dd>Escalar o volume de leads da maior conta da carteira sem deixar o custo por lead subir.</dd></div>
+          </dl>
+          <div class="result"><div><b>R$ 3.628</b><span>investidos</span></div><div><b>539</b><span>leads a R$ 6,73</span></div></div>
+          <div class="roi">Cada R$ 1 investido virou R$ 90 em vendas</div>
+        </article>
+        <article class="case">
+          <span class="seg">Loja de veículos</span>
+          <h3 class="with-logo"><img src="logos/renato-ferrari.png" alt="">Renato Ferrari</h3>
+          <div class="big">R$ 273 mil</div>
+          <div class="big-l">em vendas, com 2 carros vendidos</div>
+          <dl>
+            <div><dt>Objetivo</dt><dd>Volume de leads qualificados para o estoque, com contato direto no WhatsApp do vendedor.</dd></div>
+          </dl>
+          <div class="result"><div><b>R$ 2.273</b><span>investidos</span></div><div><b>134</b><span>leads a R$ 16,97</span></div></div>
+          <div class="roi">Cada R$ 1 investido virou R$ 120 em vendas</div>
+        </article>
+        <article class="case">
+          <span class="seg">Loja de veículos</span>
+          <h3 class="with-logo"><img src="logos/kor-db-motors.png" alt="DB Motors" class="wide" style="height:34px"></h3>
+          <div class="big">R$ 69.900</div>
+          <div class="big-l">em vendas, com 1 carro vendido</div>
+          <dl>
+            <div><dt>Objetivo</dt><dd>Fazer uma verba enxuta virar venda, com o lead chegando pronto para o vendedor.</dd></div>
+          </dl>
+          <div class="result"><div><b>R$ 806</b><span>investidos</span></div><div><b>79</b><span>leads a R$ 10,20</span></div></div>
+          <div class="roi">Cada R$ 1 investido virou R$ 87 em vendas</div>
+        </article>
+      </div>
+    </div>
+
+    <div class="panel" id="food">
+      <p class="period">Maio a outubro de 2026</p>
+      <div class="cases">
+        <article class="case">
+          <span class="seg">Hamburgueria</span>
+          <h3 class="with-logo"><img src="logos/macae-burger.jpg" alt="">Macaé Burger</h3>
+          <div class="big">R$ 1,45 mi</div>
+          <div class="big-l">em vendas no delivery em 6 meses</div>
+          <dl>
+            <div><dt>O que fiz</dt><dd>Concentrei a verba nas campanhas de venda e cortei engajamento e alcance. O ROAS subiu de 10,7 em julho para 24,8 em outubro.</dd></div>
+          </dl>
+          <div class="result"><div><b>R$ 106 mil</b><span>investidos</span></div><div><b>18.586</b><span>pedidos</span></div></div>
+          <div class="roi">ROAS médio de 13,6 no período</div>
+        </article>
+        <article class="case">
+          <span class="seg">Pizzaria</span>
+          <h3 class="with-logo"><img src="logos/giovane-ragazzo.png" alt="">Giovane Ragazzo</h3>
+          <div class="big">R$ 287 mil</div>
+          <div class="big-l">em vendas em 6 meses</div>
+          <dl>
+            <div><dt>O que fiz</dt><dd>Campanhas de compra com testes constantes de criativo e promoções de fim de semana. O ROAS chegou a 35,8 em junho.</dd></div>
+          </dl>
+          <div class="result"><div><b>R$ 10,4 mil</b><span>investidos</span></div><div><b>R$ 4,14</b><span>por pedido</span></div></div>
+          <div class="roi">ROAS médio de 27,6 no período</div>
+        </article>
+        <article class="case">
+          <span class="seg">Lanchonete</span>
+          <h3 class="with-logo"><img src="logos/lual-lanches.png" alt="">Lual Lanches</h3>
+          <div class="big">31,3</div>
+          <div class="big-l">de ROAS em outubro</div>
+          <dl>
+            <div><dt>O que fiz</dt><dd>Com as vendas sendo medidas a partir de agosto, montei três conjuntos de compra equilibrados. O ROAS subiu e o custo por pedido caiu todo mês.</dd></div>
+          </dl>
+          <div class="result"><div><b>R$ 23,5 mil</b><span>em vendas em setembro</span></div><div><b>R$ 2,31</b><span>por pedido</span></div></div>
+          <div class="roi">Vendas mensais subiram de R$ 15,8 mil para R$ 23,5 mil</div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Serviços</span>
+      <h2><span class="grad">O que eu faço pelo</span> <span class="red">seu negócio.</span></h2>
+    </div>
+    <div class="services reveal">
+      <a href="#contato" class="svc"><span class="n">01</span><h3>Mídia paga</h3><p>Campanhas no Meta Ads e no Google Ads, com verba distribuída para onde dá retorno.</p><span class="arr">↗</span></a>
+      <a href="#contato" class="svc"><span class="n">02</span><h3>Leads no WhatsApp</h3><p>Lead qualificado chegando direto no vendedor, com mensagem pronta e rastreado do anúncio à venda.</p><span class="arr">↗</span></a>
+      <a href="#contato" class="svc"><span class="n">03</span><h3>Criativos de performance</h3><p>Testes constantes de criativo e oferta, trocando o que cansa antes de o custo subir.</p><span class="arr">↗</span></a>
+      <a href="#contato" class="svc"><span class="n">04</span><h3>Dados e relatórios</h3><p>Painel com custo por lead, vendas e ROAS de cada conta, e relatório claro, sem enrolação.</p><span class="arr">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <div>
+        <span class="kicker">Contato</span>
+        <h2><span class="grad">Vamos achar o seu</span> <span class="red">próximo cliente?</span></h2>
+        <p>Uma pergunta rápida e você fala direto comigo pelo WhatsApp.</p>
+        <ul class="checks">
+          <li>Sem compromisso e sem pacote pronto</li>
+          <li>Análise do seu cenário antes de qualquer proposta</li>
+          <li>Resposta rápida, de quem vai cuidar da sua conta</li>
+        </ul>
+      </div>
+      <div>
+        <h4>O que você mais precisa agora?</h4>
+        <div class="opts">
+          <button class="on">Mais leads</button>
+          <button>Vender mais</button>
+          <button>Baixar o custo por lead</button>
+          <button>Organizar minhas campanhas</button>
+          <button>Relatórios e dados</button>
+        </div>
+        <a href="#" id="go" class="btn btn-red" target="_blank" rel="noopener">Continuar no WhatsApp</a>
+        <a href="https://www.instagram.com/eogustavoor/" class="btn btn-link" target="_blank" rel="noopener">Instagram ›</a>
+        <small>Você vai para o meu WhatsApp com a mensagem pronta. Nada é salvo nesta página.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gustavo Redondo · Gestão de Tráfego e Performance</span>
+    <span><a href="https://www.instagram.com/eogustavoor/" target="_blank" rel="noopener" class="ig">@eogustavoor</a> · KOR · ex-V4 Company</span>
+  </div>
+</footer>
+
+<a href="#" class="wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+
+<script>
+  // Troque pelo seu número com DDD (só números), ex.: 5511999999999
+  const WHATS = "5511947736984";
+
+  const kor = [
+    {img:"logos/kor-ghs-veiculos.png", alt:"GHS Veículos", cls:"tall"},
+    {img:"logos/kor-db-motors.png", alt:"DB Motors"},
+    {img:"logos/kor-nova-trevo.png", alt:"Nova Trevo"},
+    {img:"logos/kor-avenida-veiculos.png", alt:"Avenida Veículos"},
+    {img:"logos/inova-motors.png", alt:"Inova Motors", cls:"av"},
+    {img:"logos/renato-ferrari.png", alt:"Renato Érico Ferrari Multimarcas", cls:"av"},
+    {t:"Merlin",s:"Veículos"},{t:"Pavanelli",s:"Veículos"},{t:"Pedrinho",s:"Motors"},
+    {t:"RPM",s:"Garage"},{t:"Diamante",s:"Veículos"},{t:"Vitarosso",s:"Motors"},{t:"Intense",s:"Cars"},
+    {t:"Surita",s:"Veículos"},{t:"Dan",s:"Automóveis"}
+  ];
+  const food = [
+    {img:"logos/macae-burger.jpg", alt:"Macaé Burguer", cls:"av"},
+    {img:"logos/giovane-ragazzo.png", alt:"Giovane Ragazzo Pizzeria", cls:"av"},
+    {img:"logos/lual-lanches.png", alt:"Lual Lanches", cls:"av"},
+    {img:"logos/fontana.png", alt:"Fontana Pizza", cls:"av"},
+    {img:"logos/sumi-sushi.png", alt:"Sumi Sushi", cls:"av"},
+    {img:"logos/rabonni.png", alt:"Pizzaria Rabonni", cls:"av"},
+    {img:"logos/sobradinho.png", alt:"Sobradinho da Sopa", cls:"av"},
+    {img:"logos/suzaku.png", alt:"Suzaku", cls:"av"},
+    {img:"logos/lets-salgaderia.png", alt:"Lets Salgaderia", cls:"av"},
+    {t:"Saboretto"},{t:"General",s:"Premium"},{t:"Divina",s:"Pizza"},
+    {t:"Mazurka"},{t:"Frigideira"},{t:"Encanto",s:"Padaria"},{t:"Romeu Pena",s:"Construtora"}
+  ];
+  const html = list => list.map(b => b.img
+    ? `<div class="brand"><img src="${b.img}" alt="${b.alt}" class="${b.cls||''}"></div>`
+    : `<div class="brand"><b>${b.t}${b.s?`<small>${b.s}</small>`:''}</b></div>`).join('');
+  document.getElementById('t1').innerHTML = html(kor) + html(kor);
+  document.getElementById('t2').innerHTML = html(food) + html(food);
+
+  // abas dos cases
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === b.dataset.p));
+  });
+
+  // WhatsApp com mensagem pronta
+  let need = "Mais leads";
+  const link = () => `https://wa.me/${WHATS}?text=${encodeURIComponent(`Olá, Gustavo! Vi seu site e quero ajuda com: ${need}.`)}`;
+  document.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.opts button').forEach(x => x.classList.toggle('on', x === b));
+    need = b.textContent; document.getElementById('go').href = link();
+  });
+  document.getElementById('go').href = link();
+  document.getElementById('wa').href = `https://wa.me/${WHATS}`;
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
